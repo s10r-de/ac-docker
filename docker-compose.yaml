@@ -4,43 +4,36 @@
 # docker compose up -d
 
 volumes:
-  mariadb_vol:
-  mariadb_backup:
-  active_collab_config:
-  active_collab_upload:
-  active_collab_thumbnails:
-
-# volumes:
-#   mariadb_vol:
-#     driver: local
-#     driver_opts:
-#       type: none
-#       device: "$AC_HOME/data/mariadb"
-#       o: bind
-#   mariadb_backup:
-#     driver: local
-#     driver_opts:
-#       type: none
-#       device: "$AC_HOME/data/mariadb_backup"
-#       o: bind
-#   active_collab_config:
-#     driver: local
-#     driver_opts:
-#       type: none
-#       device: "$AC_HOME/data/activecollab/config"
-#       o: bind
-#   active_collab_upload:
-#     driver: local
-#     driver_opts:
-#       type: none
-#       device: "$AC_HOME/data/activecollab/upload"
-#       o: bind
-#   active_collab_thumbnails:
-#     driver: local
-#     driver_opts:
-#       type: none
-#       device: "$AC_HOME/data/activecollab/thumbnails"
-#       o: bind
+   mariadb_vol:
+     driver: local
+     driver_opts:
+       type: none
+       device: "$AC_HOME/data/mariadb"
+       o: bind
+   mariadb_backup:
+     driver: local
+     driver_opts:
+       type: none
+       device: "$AC_HOME/data/mariadb_backup"
+       o: bind
+   active_collab_config:
+     driver: local
+     driver_opts:
+       type: none
+       device: "$AC_HOME/data/activecollab/config"
+       o: bind
+   active_collab_upload:
+     driver: local
+     driver_opts:
+       type: none
+       device: "$AC_HOME/data/activecollab/upload"
+       o: bind
+   active_collab_thumbnails:
+     driver: local
+     driver_opts:
+       type: none
+       device: "$AC_HOME/data/activecollab/thumbnails"
+       o: bind
 
 services:
 
@@ -58,7 +51,7 @@ services:
     image: ghcr.io/shyim/adminerevo:latest
     restart: always
     ports:
-      - "127.0.0.1:8080:8080"
+      - "8080:8080"
     depends_on:
       - db
 
@@ -68,10 +61,11 @@ services:
     image: active-collab-server
     restart: always
     ports:
-      - "127.0.0.1:8008:8008"
+      - "8008:8008"
     env_file:
       - env
     volumes:
+      - active_collab_config:/var/www/html/config
       - active_collab_upload:/var/www/html/upload
       - active_collab_thumbnails:/var/www/html/thumbnails
     depends_on:
