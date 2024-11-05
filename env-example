@@ -4,3 +4,5 @@ MARIADB_ROOT_PASSWORD=*root-pwd*
 MARIADB_DATABASE=acdb
 MARIADB_USER=acuser
 MARIADB_PASSWORD=*user-pwd*
+
+ROOT_URL=https://ac-backup.mira-vc.de
