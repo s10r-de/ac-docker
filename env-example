@@ -6,4 +6,3 @@ MARIADB_USER=acuser
 MARIADB_PASSWORD=*user-pwd*
 
 ROOT_URL=https://active-collab.example.com
-
