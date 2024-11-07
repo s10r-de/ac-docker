@@ -8,31 +8,31 @@ volumes:
      driver: local
      driver_opts:
        type: none
-       device: "$AC_HOME/data/mariadb"
+       device: "$AC_HOME/volumes/mariadb"
        o: bind
    mariadb_backup:
      driver: local
      driver_opts:
        type: none
-       device: "$AC_HOME/data/mariadb_backup"
+       device: "$AC_HOME/volumes/mariadb_backup"
        o: bind
    active_collab_config:
      driver: local
      driver_opts:
        type: none
-       device: "$AC_HOME/data/activecollab/config"
+       device: "$AC_HOME/volumes/activecollab/config"
        o: bind
    active_collab_upload:
      driver: local
      driver_opts:
        type: none
-       device: "$AC_HOME/data/activecollab/upload"
+       device: "$AC_HOME/volumes/activecollab/upload"
        o: bind
    active_collab_thumbnails:
      driver: local
      driver_opts:
        type: none
-       device: "$AC_HOME/data/activecollab/thumbnails"
+       device: "$AC_HOME/volumes/activecollab/thumbnails"
        o: bind
 
 services:
