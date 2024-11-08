@@ -56,6 +56,8 @@ server {
     access_log /dev/stdout;
     error_log /dev/stderr;
 
+    client_max_body_size 200M;
+
     #access_log /var/log/nginx/activecollab.access.log;
     #error_log /var/log/nginx/activecollab.error.log;
     set \$root_path /var/www/html/public;
@@ -99,16 +101,22 @@ RUN rm -f /etc/nginx/sites-enabled/default
 
 # --- configure cron
 #
-#COPY <<CRON /etc/cron.d/active-collab
-#* * * * * /usr/bin/php '/var/www/html/tasks/cron_jobs/run_every_minute.php'
+COPY <<CRON /root/activecollab-crontab
+* * * * * /usr/bin/php '/var/www/html/tasks/cron_jobs/run_every_minute.php'
 #*/3 * * * * /usr/bin/php '/var/www/html/tasks/cron_jobs/check_imap_every_3_minutes.php'
 #0 * * * * /usr/bin/php '/var/www/html/tasks/cron_jobs/run_every_hour.php'
-#CRON
-#RUN cat /etc/cron.d/active-collab >> /etc/crontab
+CRON
+RUN crontab /root/activecollab-crontab
 
 # probe script to check dependencies, remove for production!
 #RUN curl -L -o /var/www/html/public/probe.php https://raw.githubusercontent.com/activecollab/activecollab-probe/refs/heads/master/probe.php
 #RUN chown www-data:www-data /var/www/html/public/probe.php
+
+# configure php
+RUN sed -i 's/^upload_max_filesize.*$/upload_max_filesize=200M/' /etc/php/8.3/fpm/php.ini
+RUN sed -i 's/^post_max_size.*$/post_max_size=400M/' /etc/php/8.3/fpm/php.ini
+
+
 
 # --- cleanup
 RUN apt-get -y autoremove && apt-get -y clean
@@ -133,7 +141,7 @@ CONFIG_PHP="/var/www/html/config/config.empty.php"
 echo "patching config file '"\$CONFIG_PHP"' set ROOT_URL to '"\$ROOT_URL"' ..."
 sed -i 's+http://activecollab.dev/public+'\$ROOT_URL'+' \$CONFIG_PHP
 
-#echo " * starting cron ..."
+echo " * not starting cron ..."
 #/etc/init.d/cron start
 
 echo " * starting php-fpm ..."
