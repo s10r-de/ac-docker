@@ -2,53 +2,80 @@
 
 This is a non-offical setup for Active-Collab running with Docker.
 
-> You can find the official documentation for manual setup
+> You can find the official documentation and the official releases for manual setup
 > here: https://activecollab.com/help/books/self-hosted
 
 ## Local Active-Collab Server
 
-Requirements: [Docker](https://www.docker.com/)
+Requirements: Linux([Ubuntu](https://ubuntu.com/) 24.04LTS) [Docker](https://www.docker.com/)
 
-Download the Active Collab Server Software and put the ZIP file to
-`ActiveCollabServer`. While writing this tool and documentation the
-current version is `activecollab-7.4.375.zip`. If you need to change the
-version please update the `Dockerfile`.
-
-Create a `env` file to set the passwords
+Clone the repository
 
 ```bash
-cd ActiveCollabServer
+git clone git@github.com:/cschaba/active-collab-server
+cd active-collab-server
+```
+
+Note: For all the next steps you need to `cd active-collab-server`
+
+Create a `env` file to configure the passwords and root url. 
+
+```bash
 cp env-example env
 vi env
 ```
 
-Build the docker image and startup
+Example:
+
+```shell
+MARIADB_ROOT_PASSWORD=gohfo8thuvi0phahPhai
+
+MARIADB_DATABASE=acdb
+MARIADB_USER=acuser
+MARIADB_PASSWORD=eThaGe2he5poapah7juj
+
+ROOT_URL=http://localhost:8008
+```
+
+Configure the path to put the Docker Volumes by setting the Variable `AC_HOME` and create the directories:
 
 ```bash
-cd ActiveCollabServer
+export AC_HOME=$PWD
+bash ./make-data-dirs.sh
+```
+
+When running the Service for production make sure to backup these folders regular!
+
+Build the docker image and startup everything:
+
+```bash
 docker compose build
 docker compose up -d
 ```
+_(depending on the docker version you may need to call `docker-compose`, with dash)_
 
-Stop the service
+Active Collab and Database is now running in background.
+
+To stop the service run:
 
 ```bash
 docker compose down
-# stop remove all data !!!!
-docker compose down -v
 ```
 
-### Database
+### Database Access
 
-Adminer for Database Access
+You can use Adminer for Database Access
 
 http://localhost:8080/?server=db&username=root&db=mysql&select=user
 
+You should disable the Adminer Service in the `docker-compose.yaml` for production, after setup was successful.
+
 ### Setup ActiveCollab
+
+The first setup must be done manually with the setup assistant provided by the AC Developers.
 
 > Find the original documentations
 > at https://activecollab.com/help/books/self-hosted/requirements
-
 
 Login http://localhost:8008/projects and run the setup wizard.
 
@@ -81,5 +108,3 @@ Skip the creation of sample projects
 The Server is ready now
 
 ![](AcInstaller Page 8.png)
-
-
