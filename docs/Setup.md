@@ -79,32 +79,32 @@ The first setup must be done manually with the setup assistant provided by the A
 
 Login http://localhost:8008/projects and run the setup wizard.
 
-![](AcInstaller Page 1.png)
+![](AcInstaller%20Page%201.png)
 
 All checks should pass
 
-![](AcInstaller Page 2.png)
+![](AcInstaller%20Page%202.png)
 
 Configure the database connection, use credentials from the `env` File
 
-![](AcInstaller Page 3.png)
+![](AcInstaller%20Page%203.png)
 
 Then connection should work
 
-![](AcInstaller Page 4.png)
+![](AcInstaller%20Page%204.png)
 
 Setup the first user-account, which is also the owner account:
 
-![](AcInstaller Page 5.png)
+![](AcInstaller%20Page%205.png)
 
 Then finish the installation
 
-![](AcInstaller Page 6.png)
+![](AcInstaller%20Page%206.png)
 
 Skip the creation of sample projects
 
-![](AcInstaller Page 7.png)
+![](AcInstaller%20Page%207.png)
 
 The Server is ready now
 
-![](AcInstaller Page 8.png)
+![](AcInstaller%20Page%208.png)
