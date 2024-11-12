@@ -164,6 +164,15 @@ VOLUME /var/www/html/work
 ADD --chown=www-data:www-data activecollab-7.4.375.tar.gz /var/www/html/
 RUN chown www-data:www-data /var/www/html/*
 
+# make the background color RED
+COPY <<tmpcss /tmp/base_styles.css
+#main_sidebar,
+#main_page {
+        background: #f33;
+}
+tmpcss
+RUN cat /tmp/base_styles.css >> /var/www/html/activecollab/7.4.375/frontend/base_styles.css
+
 USER root
 WORKDIR /tmp
 CMD ["/start.sh"]
