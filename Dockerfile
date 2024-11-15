@@ -56,7 +56,9 @@ server {
     access_log /dev/stdout;
     error_log /dev/stderr;
 
-    client_max_body_size 800M;
+    # https://activecollab.com/help/books/projects/files
+    # max filesize is 2GB + 40% for base64 encoding
+    client_max_body_size 2800M;
 
     #access_log /var/log/nginx/activecollab.access.log;
     #error_log /var/log/nginx/activecollab.error.log;
@@ -113,8 +115,8 @@ RUN crontab /root/activecollab-crontab
 #RUN chown www-data:www-data /var/www/html/public/probe.php
 
 # configure php
-RUN sed -i 's/^upload_max_filesize.*$/upload_max_filesize=800M/' /etc/php/8.3/fpm/php.ini
-RUN sed -i 's/^post_max_size.*$/post_max_size=1200M/' /etc/php/8.3/fpm/php.ini
+RUN sed -i 's/^upload_max_filesize.*$/upload_max_filesize=2800M/' /etc/php/8.3/fpm/php.ini
+RUN sed -i 's/^post_max_size.*$/post_max_size=3000M/' /etc/php/8.3/fpm/php.ini
 
 
 
