@@ -5,7 +5,7 @@ FROM ubuntu:24.04
 # --- install packages
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get upgrade -y && \
-  apt-get install -y curl gpg unzip nginx cron && \
+  apt-get install -y curl gpg unzip patch nginx cron && \
   apt-get install -y php8.2 php-fpm \
   php-cgi \
   php-cli \
@@ -36,12 +36,12 @@ RUN apt-get update && apt-get upgrade -y && \
   php-zip
 
 # --- install elastic search
-RUN curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch |\
-  gpg --dearmor -o /usr/share/keyrings/elastic.gpg
-RUN echo "deb [signed-by=/usr/share/keyrings/elastic.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" |\
-  tee -a /etc/apt/sources.list.d/elastic-7.x.list
-RUN apt-get update && \
-  apt-get install -y elasticsearch
+#RUN curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch |\
+#  gpg --dearmor -o /usr/share/keyrings/elastic.gpg
+#RUN echo "deb [signed-by=/usr/share/keyrings/elastic.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" |\
+#  tee -a /etc/apt/sources.list.d/elastic-7.x.list
+#RUN apt-get update && \
+#  apt-get install -y elasticsearch
 
 
 # --- configure nginx
@@ -165,6 +165,9 @@ VOLUME /var/www/html/work
 # --- install ActiveCollab TAR Ball, it will be extracted on first startup
 ADD --chown=www-data:www-data activecollab-7.4.375.tar.gz /var/www/html/
 RUN chown www-data:www-data /var/www/html/*
+# 
+COPY activecollab.patch /tmp/
+RUN chdir /var/www/html/ && patch -p1 < /tmp/activecollab.patch
 
 # make the background color RED
 COPY <<tmpcss /tmp/base_styles.css

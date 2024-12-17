@@ -1,0 +1,21 @@
+--- tmp3/activecollab/7.4.375/modules/system/models/comments/ICommentsImplementation.php	2024-03-25 22:11:54.000000000 +0100
++++ tmp/activecollab/7.4.375/modules/system/models/comments/ICommentsImplementation.php	2024-12-17 09:58:14.238980174 +0100
+@@ -224,6 +224,18 @@
+         $attributes['created_by_name'] = $by->getName();
+         $attributes['created_by_email'] = $by->getEmail();
+ 
++        // Task#104 Comments author is wrong
++        // https://app.activecollab.com/416910/projects/604/tasks/37593
++        if (array_key_exists('created_by_id', $additional) && $additional['created_by_id'] !== null) {
++            $attributes['created_by_id'] = $additional['created_by_id'];
++        }
++        if (array_key_exists('created_by_name', $additional) && $additional['created_by_name'] !== null) {
++            $attributes['created_by_name'] = $additional['created_by_name'];
++        }
++        if (array_key_exists('created_by_email', $additional) && $additional['created_by_email'] !== null) {
++            $attributes['created_by_email'] = $additional['created_by_email'];
++        }
++
+         $comment = Comments::create($attributes, true, false);
+ 
+         if ($this instanceof ISubscriptions) {
