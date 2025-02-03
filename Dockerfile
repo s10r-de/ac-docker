@@ -165,9 +165,6 @@ VOLUME /var/www/html/work
 # --- install ActiveCollab TAR Ball, it will be extracted on first startup
 ADD --chown=www-data:www-data activecollab-7.4.375.tar.gz /var/www/html/
 RUN chown www-data:www-data /var/www/html/*
-# 
-COPY activecollab.patch /tmp/
-RUN chdir /var/www/html/ && patch -p1 < /tmp/activecollab.patch
 
 # make the background color RED
 COPY <<tmpcss /tmp/base_styles.css

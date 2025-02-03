@@ -2,3 +2,5 @@
 env
 www/
 volumes/
+.idea/
+*.tar.gz

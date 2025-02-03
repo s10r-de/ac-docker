@@ -69,7 +69,7 @@ services:
       options:
         max-size: 10m
 
-  active-collab-server:
+  app:
     build:
       context: .
     image: active-collab-server

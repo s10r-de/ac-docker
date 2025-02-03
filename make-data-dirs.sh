@@ -11,3 +11,5 @@ mkdir -p "$AC_HOME/volumes/activecollab/"
 mkdir -p "$AC_HOME/volumes/activecollab/config"
 mkdir -p "$AC_HOME/volumes/activecollab/upload"
 mkdir -p "$AC_HOME/volumes/activecollab/thumbnails"
+
+echo "!! you need to change owner to www-data:www-data for \$AC_HOME/activecollab !!"
