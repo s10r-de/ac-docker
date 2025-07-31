@@ -5,6 +5,8 @@ This is a non-offical setup for Active-Collab running with Docker.
 > You can find the official documentation and the official releases for manual setup
 > here: https://activecollab.com/help/books/self-hosted
 
+Download the Active-Collab Package and put it to `active-collab-server` directory.  This is pre-configured for `activecollab-7.4.375.tar.gz`.   If you got a different version you need to update the `Dockerfile`.
+
 ## Local Active-Collab Server
 
 Requirements: Linux([Ubuntu](https://ubuntu.com/) 24.04LTS) [Docker](https://www.docker.com/)
@@ -12,7 +14,7 @@ Requirements: Linux([Ubuntu](https://ubuntu.com/) 24.04LTS) [Docker](https://www
 Clone the repository
 
 ```bash
-git clone git@github.com:/cschaba/active-collab-server
+git clone https://github.com/cschaba/active-collab-server.git
 cd active-collab-server
 ```
 
@@ -77,7 +79,7 @@ The first setup must be done manually with the setup assistant provided by the A
 > Find the original documentations
 > at https://activecollab.com/help/books/self-hosted/requirements
 
-Login http://localhost:8008/projects and run the setup wizard.
+Login http://localhost:8008/ and run the setup wizard.
 
 ![](AcInstaller%20Page%201.png)
 
