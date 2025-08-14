@@ -4,8 +4,7 @@
          $attributes['created_by_name'] = $by->getName();
          $attributes['created_by_email'] = $by->getEmail();
  
-+        // Task#104 Comments author is wrong
-+        // https://app.activecollab.com/416910/projects/604/tasks/37593
++        // Update comments author
 +        if (array_key_exists('created_by_id', $additional) && $additional['created_by_id'] !== null) {
 +            $attributes['created_by_id'] = $additional['created_by_id'];
 +        }

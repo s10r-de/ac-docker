@@ -1,6 +1,8 @@
 .DS_Store
+*~
+.idea/
 env
 www/
 volumes/
-.idea/
 *.tar.gz
+*.gz
