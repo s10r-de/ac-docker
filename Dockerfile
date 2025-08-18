@@ -166,11 +166,11 @@ VOLUME /var/www/html/work
 ADD --chown=www-data:www-data activecollab-7.4.375.tar.gz /var/www/html/
 RUN chown www-data:www-data /var/www/html/*
 
-# make the background color RED
+# make the background color bright purple to have it different from cloud
 COPY <<tmpcss /tmp/base_styles.css
 #main_sidebar,
 #main_page {
-        background: #f33;
+   background: rgb(93, 43, 255, 0.4);
 }
 tmpcss
 RUN cat /tmp/base_styles.css >> /var/www/html/activecollab/7.4.375/frontend/base_styles.css
